@@ -1,0 +1,105 @@
+{
+  "name": "chatbotMinerva",
+  "nodes": [
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://prueba-fu3h.vercel.app/chatbot",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "usuario",
+              "value": "={{ $json.sessionId }}"
+            },
+            {
+              "name": "mensaje",
+              "value": "={{ $json.chatInput }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        320,
+        0
+      ],
+      "id": "4720bc5c-e6ca-4859-a7f5-2d199d8a5642",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "message": "={{ $json.respuesta }}",
+        "waitUserReply": false,
+        "options": {
+          "memoryConnection": false
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1,
+      "position": [
+        640,
+        0
+      ],
+      "id": "85dd1b99-6a65-4414-9f3a-4c92a2ebda06",
+      "name": "Respond to Chat"
+    },
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Presiona cualquier tecla para comenzar!",
+        "options": {
+          "subtitle": "Tu asistente virtual, estoy aqui para ofrecerle  los siguientes cursos:",
+          "title": "Hola, Soy Minervabot! 👋",
+          "responseMode": "responseNodes"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        0
+      ],
+      "id": "66e32cf9-b138-4644-9598-8be06ac86dc4",
+      "name": "When chat message received",
+      "webhookId": "2ecea58d-7cea-4a73-a8f4-d9474e17a2c2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Respond to Chat",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "173c94cd-b868-4dc0-996a-154f15202190",
+  "meta": {
+    "instanceId": "e9c1c7bafde10b334036d34c54201fceeee7f9bd36c735304c4e9db0662bb13c"
+  },
+  "id": "ZeyyRlcVYjmiEUQX",
+  "tags": []
+}
